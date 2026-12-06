@@ -1,40 +1,40 @@
-<div align="center">
+# 💻 Portfólio Pessoal — Junior Ferreira.DEV
 
-# 🌐 Portfolio Pessoal — Junior Ferreira
+[![Website](https://img.shields.io/badge/Live-juniorferreira.dev.br-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://juniorferreira.dev.br)
+[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-0f172a?style=for-the-badge&logo=github&logoColor=white)](https://github.com/juniorf88/juniorf88.github.io)
 
-<p align="center">
-  <strong>Programador web em formação, a construir a minha evolução.</strong>
-</p>
-
-[![Website juniorferreira.dev.br](https://img.shields.io/badge/Website-juniorferreira.dev.br-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://juniorferreira.dev.br)
-[![GitHub juniorf88](https://img.shields.io/badge/GitHub-juniorf88-181717?style=for-the-badge&logo=github)](https://github.com/juniorf88)
-[![Status](https://img.shields.io/badge/Status-Online-success?style=for-the-badge)]()
-
-</div>
+Repositório oficial do meu portfólio pessoal hospedado em **[juniorferreira.dev.br](https://juniorferreira.dev.br)**, desenvolvido com foco em performance, código limpo, design responsivo e micro-interações modernas.
 
 ---
 
-## 📌 Sobre o Projeto
+## ✨ Funcionalidades
 
-Este repositório contém o código-fonte do meu website e portefólio pessoal, acessível em [juniorferreira.dev.br](https://juniorferreira.dev.br). 
-
-O projeto foi concebido para centralizar os meus projetos, partilhar o meu percurso de aprendizagem e facilitar o contacto profissional com a comunidade e recrutadores.
-
----
-
-## 🧭 Estrutura do Site
-
-* **Início / Apresentação:** Introdução inicial com botões rápidos para visualizar projetos e opções de contacto.
-* **Sobre:** Informações detalhadas acerca do meu perfil e motivações.
-* **Jornada:** A minha trajetória, evolução técnica e percurso na programação web.
-* **Projetos:** Montra dos trabalhos e desafios desenvolvidos.
-* **Contacto:** Canais para envio de mensagens e redes sociais.
-* **Tema Claro / Escuro:** Suporte a alternância entre modos de visualização (Dark/Light mode).
+- **Tema Claro como Padrão + Dark Mode:** Inicia no tema claro (*Light Mode*) com alternância instantânea para o modo escuro, persistência via `localStorage` e prevenção de piscada no carregamento (*Anti-Flash*).
+- **Identidade Visual & Favicon SVG:** Logo **`Junior Ferreira.DEV`** e ícone vetorial exclusivo (`JF.DEV`) embutido diretamente em SVG na aba do navegador.
+- **Efeito Spotlight Interativo:** Cards com iluminação radial que acompanham o movimento do cursor.
+- **Janela de Código Interativa:** Alternância dinâmica entre trechos em **TypeScript** (`developer.ts`) e **Swift** (`Profile.swift`).
+- **Bento Grid (Sobre Mim):** Apresentação estruturada da formação acadêmica (ADS, MBA em Ciência de Dados & IA e Pós em BI & Big Data) e pilares de atuação.
+- **Filtro Dinâmico de Tech Stack:** Filtragem instantânea por categorias (*Todos*, *Backend & Dados*, *Mobile & Web*, *DevOps & Tools*).
+- **Navegação Inteligente:** Destaque automático da seção ativa na navbar (*ScrollSpy*), botão flutuante para voltar ao topo (*Back to Top*) e revelação progressiva dos elementos via `IntersectionObserver`.
+- **Cópia Rápida de E-mail:** Botão de cópia com feedback visual (*Toast notification*).
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-* **Front-end:** HTML5, CSS3, JavaScript / TypeScript
-* **Estilização:** CSS Moderno / Tailwind CSS
-* **Alojamento & Deploy:** GitHub Pages & Domínio Próprio (`juniorferreira.dev.br`)
+- **HTML5 Semântico** — Estruturação acessível, favicon SVG inline e otimização para SEO.
+- **CSS3 Moderno** — Variáveis nativas (`Custom Properties`), CSS Grid, Flexbox, Glassmorphism e transições suaves.
+- **JavaScript (ES6+)** — Manipulação de DOM modular e sem dependências externas.
+- **Phosphor Icons** & **Google Fonts** (*Plus Jakarta Sans*, *Inter* e *JetBrains Mono*).
+
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+juniorf88.github.io/
+├── index.html      # Estrutura semântica, favicon SVG e conteúdo das seções
+├── style.css       # Estilização, temas (light/dark), Bento Grid e responsividade
+├── script.js       # Lógica de tema, filtros, spotlight, ScrollSpy, toast e back-to-top
+├── CNAME           # Configuração do domínio personalizado (juniorferreira.dev.br)
+└── README.md       # Documentação do repositório
