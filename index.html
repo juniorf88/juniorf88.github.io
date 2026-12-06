@@ -1,103 +1,433 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portefólio de Junior Ferreira, programador em formação para frontend e backend.">
-<meta name="theme-color" content="#0f1a23">
-<title>Junior Ferreira · Portefólio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css">
+    <!-- Configurações básicas de codificação e responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junior Ferreira | Desenvolvedor Backend, Dados & Mobile</title>
+    <meta name="description" content="Portfólio de Junior Ferreira — Desenvolvedor Backend, Análise de Dados e Mobile (Python, TypeScript, SQL e Swift) em Curitiba, PR.">
+    
+    <!-- Favicon SVG personalizado para a aba do navegador com as iniciais JF.DEV -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='34' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='24' fill='%23ffffff' text-anchor='middle'%3EJF%3C/text%3E%3Ctext x='50%25' y='52' font-family='monospace' font-weight='700' font-size='13' fill='%2310b981' text-anchor='middle'%3E.DEV%3C/text%3E%3C/svg%3E">
+
+    <!-- Fontes do Google Fonts: Plus Jakarta Sans (Títulos), Inter (Textos) e JetBrains Mono (Código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Biblioteca de Ícones Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Folha de estilos principal -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Script inline executado antes da renderização: define tema claro ('light') como padrão -->
+    <script>
+        (function() {
+            const stored = localStorage.getItem('theme');
+            document.documentElement.setAttribute('data-theme', stored === 'dark' ? 'dark' : 'light');
+        })();
+    </script>
 </head>
 <body>
-<a class="skip" href="#sobre">Saltar para o conteúdo</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
 
-<header id="top-bar">
-  <a class="logo" href="#inicio">Junior Ferreira</a>
-  <div style="display:flex;align-items:center">
-    <nav aria-label="Principal">
-      <a href="#sobre" data-link="sobre">Sobre</a>
-      <a href="#jornada" data-link="jornada">Jornada</a>
-      <a href="#projetos" data-link="projetos">Projetos</a>
-      <a href="#contato" data-link="contato">Contato</a>
+    <!-- Grade de fundo decorativa sutil -->
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+
+    <!-- =============================================
+         BARRA DE NAVEGAÇÃO (NAVBAR)
+         ============================================= -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Junior Ferreira<span class="accent">.DEV</span></a>
+            
+            <!-- Links de navegação interna -->
+            <div class="nav-links" id="navLinks">
+                <a href="#sobre">Sobre</a>
+                <a href="#stack">Tech Stack</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <!-- Botão de tema, CTA e botão de menu mobile -->
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro">
+                    <i class="ph ph-sun" id="iconSun"></i>
+                    <i class="ph ph-moon" id="iconMoon"></i>
+                </button>
+                <a href="#contato" class="btn btn-primary hidden-md">Falar comigo</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
     </nav>
-    <button class="theme-btn" id="theme" aria-label="Alternar tema claro/escuro"><i class="fa-solid fa-moon"></i></button>
-  </div>
-</header>
 
-<main>
-  <section id="inicio" data-hue="210">
-    <p class="hero-hi reveal">Olá, eu sou o</p>
-    <h1><span class="reveal" style="--d:.1s">Junior</span><span class="reveal" style="--d:.25s">Ferreira</span></h1>
-    <p class="role reveal" style="--d:.4s">Programador backend em formação, a construir <b id="typed"></b><span class="caret" aria-hidden="true"></span></p>
-    <div class="hero-actions reveal" style="--d:.55s">
-      <a class="btn primary" href="#projetos">Ver projetos</a>
-      <a class="btn" href="#contato">Falar comigo</a>
+    <!-- =============================================
+         SEÇÃO PRINCIPAL (HERO)
+         ============================================= -->
+    <section class="hero">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="container hero-grid">
+            
+            <!-- Coluna de texto e botões -->
+            <div class="hero-content reveal">
+                <div class="status-badge">
+                    <span class="pulse-dot"></span> Aberto a projetos & conexões
+                </div>
+                <h1>Construindo soluções <br><span class="gradient-text">eficientes & escaláveis</span></h1>
+                <p class="subtitle">Desenvolvedor focado em Backend, Dados e ecossistema Apple. Transformo lógica, automação e aprendizado contínuo em software limpo e funcional.</p>
+                <div class="hero-buttons">
+                    <a href="#projetos" class="btn btn-cta-primary">
+                        Explorar Projetos <i class="ph ph-arrow-down-right"></i>
+                    </a>
+                    <a href="https://github.com/juniorf88" target="_blank" rel="noopener" class="btn btn-glass">
+                        <i class="ph ph-github-logo"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Coluna visual: Janela de código com abas alternáveis -->
+            <div class="code-window spotlight-card reveal">
+                <div class="code-header">
+                    <div class="window-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="code-tabs">
+                        <button class="code-tab active" data-tab="ts">developer.ts</button>
+                        <button class="code-tab" data-tab="swift">Profile.swift</button>
+                    </div>
+                </div>
+                <div class="code-body">
+                    <!-- Aba TypeScript -->
+                    <div class="code-panel active" id="tab-ts">
+                        <code>
+                            <div><span class="line-num">1</span><span class="kwd">const</span> <span class="fn">developer</span>: <span class="typ">Engineer</span> = {</div>
+                            <div class="indent"><span class="line-num">2</span>name: <span class="str">'Junior Ferreira'</span>,</div>
+                            <div class="indent"><span class="line-num">3</span>role: <span class="str">'Backend, Data & Mobile Dev'</span>,</div>
+                            <div class="indent"><span class="line-num">4</span>stack: [<span class="str">'Python'</span>, <span class="str">'TypeScript'</span>, <span class="str">'SQL'</span>, <span class="str">'Swift'</span>],</div>
+                            <div class="indent"><span class="line-num">5</span>location: <span class="str">'Curitiba, PR 🇧🇷'</span>,</div>
+                            <div class="indent"><span class="line-num">6</span>mindset: <span class="warn">'continuous_learning()'</span></div>
+                            <div><span class="line-num">7</span>};<span class="cursor-blink"></span></div>
+                        </code>
+                    </div>
+                    <!-- Aba Swift -->
+                    <div class="code-panel" id="tab-swift">
+                        <code>
+                            <div><span class="line-num">1</span><span class="kwd">struct</span> <span class="typ">JuniorFerreira</span> {</div>
+                            <div class="indent"><span class="line-num">2</span><span class="kwd">let</span> degree = <span class="str">"Análise e Desenv. de Sistemas"</span></div>
+                            <div class="indent"><span class="line-num">3</span><span class="kwd">let</span> focus = [<span class="str">"APIs"</span>, <span class="str">"BI & Big Data"</span>, <span class="str">"SwiftUI"</span>]</div>
+                            <div class="indent"><span class="line-num">4</span><span class="kwd">func</span> <span class="fn">build</span>() -> <span class="typ">Solution</span> {</div>
+                            <div class="indent" style="padding-left: 40px;"><span class="line-num">5</span><span class="kwd">return</span> .<span class="warn">cleanAndScalable</span></div>
+                            <div class="indent"><span class="line-num">6</span>}</div>
+                            <div><span class="line-num">7</span>}<span class="cursor-blink"></span></div>
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SEÇÃO SOBRE MIM (BENTO GRID)
+         ============================================= -->
+    <section id="sobre" class="section-alt">
+        <div class="container">
+            <span class="section-eyebrow">// 01. Sobre mim</span>
+            <h2 class="section-title">Engenharia, Dados & Evolução Constante</h2>
+            
+            <div class="bento-grid">
+                <!-- Card de biografia -->
+                <div class="spotlight-card bento-card bento-bio reveal">
+                    <div>
+                        <div class="bento-icon"><i class="ph ph-terminal-window"></i></div>
+                        <h3>Trajetória & Foco Técnico</h3>
+                        <p>Graduado em <strong>Análise e Desenvolvimento de Sistemas</strong>, uno minha experiência prática em suporte técnico, infraestrutura e operações com o desenvolvimento moderno de software. Meu objetivo é construir sistemas confiáveis no backend, extrair inteligência através de dados e criar experiências nativas fluidas.</p>
+                    </div>
+                </div>
+
+                <!-- Card de formação acadêmica -->
+                <div class="spotlight-card bento-card bento-edu reveal">
+                    <div>
+                        <div class="bento-icon"><i class="ph ph-graduation-cap"></i></div>
+                        <h3>Formação & Especializações</h3>
+                        <ul class="edu-list">
+                            <li>
+                                <strong>MBA em Ciência de Dados & IA</strong>
+                                <span>FASUL Educacional • Em andamento</span>
+                            </li>
+                            <li>
+                                <strong>Pós em Análise de Dados com BI e Big Data</strong>
+                                <span>FASUL Educacional • Em andamento</span>
+                            </li>
+                            <li>
+                                <strong>Tecnólogo em Análise e Desenv. de Sistemas</strong>
+                                <span>Universidade Braz Cubas • Concluído</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cards de pilares técnicos e localização -->
+                <div class="spotlight-card bento-card bento-stat-1 reveal">
+                    <div class="stat-number accent">Backend</div>
+                    <p>APIs estruturadas, bancos relacionais e automação com Python, TypeScript e SQL.</p>
+                </div>
+
+                <div class="spotlight-card bento-card bento-stat-2 reveal">
+                    <div class="stat-number accent">Mobile</div>
+                    <p>Prototipação e interfaces nativas para iOS e macOS utilizando Swift e SwiftUI.</p>
+                </div>
+
+                <div class="spotlight-card bento-card bento-loc reveal">
+                    <div class="stat-number">Curitiba, PR</div>
+                    <p>Atuação remota ou híbrida • Disponível para novos desafios em tecnologia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SEÇÃO TECH STACK (COM FILTRO POR CATEGORIA)
+         ============================================= -->
+    <section id="stack" class="section-main">
+        <div class="container">
+            <div class="stack-header">
+                <div>
+                    <span class="section-eyebrow">// 02. Ferramentas</span>
+                    <h2 class="section-title">Tech Stack & Ecossistema</h2>
+                </div>
+                <!-- Botões de filtro controlados via JS -->
+                <div class="filter-pills" role="tablist">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="backend">Backend & Dados</button>
+                    <button class="filter-btn" data-filter="frontend">Mobile & Web</button>
+                    <button class="filter-btn" data-filter="tools">DevOps & Tools</button>
+                </div>
+            </div>
+
+            <!-- Grade de tecnologias -->
+            <div class="stack-grid" id="stackGrid">
+                <div class="spotlight-card tech-card reveal" data-category="backend">
+                    <div class="tech-top">
+                        <i class="ph ph-file-py c-python"></i>
+                        <span class="tech-badge">Backend / Data</span>
+                    </div>
+                    <h4>Python</h4>
+                    <p>Automação, scripts de análise de dados, APIs e integração com modelos de IA.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="backend">
+                    <div class="tech-top">
+                        <i class="ph ph-file-ts c-ts"></i>
+                        <span class="tech-badge">Fullstack</span>
+                    </div>
+                    <h4>TypeScript</h4>
+                    <p>Tipagem estática e arquitetura escalável para aplicações web e serviços Node.js.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="backend">
+                    <div class="tech-top">
+                        <i class="ph ph-database c-sql"></i>
+                        <span class="tech-badge">Database</span>
+                    </div>
+                    <h4>SQL & Modelagem</h4>
+                    <p>Consultas analíticas, modelagem relacional e manipulação de dados em MariaDB/PostgreSQL.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="frontend">
+                    <div class="tech-top">
+                        <i class="ph ph-app-store-logo c-swift"></i>
+                        <span class="tech-badge">iOS / macOS</span>
+                    </div>
+                    <h4>Swift & SwiftUI</h4>
+                    <p>Desenvolvimento de aplicativos nativos para o ecossistema Apple com Xcode.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="frontend">
+                    <div class="tech-top">
+                        <i class="ph ph-file-html c-html"></i>
+                        <span class="tech-badge">Web</span>
+                    </div>
+                    <h4>HTML5 Semântico</h4>
+                    <p>Estruturação acessível, SEO técnico e boas práticas modernas da web.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="frontend">
+                    <div class="tech-top">
+                        <i class="ph ph-paint-brush c-css"></i>
+                        <span class="tech-badge">UI / Design</span>
+                    </div>
+                    <h4>CSS3 Moderno</h4>
+                    <p>Layouts responsivos com Grid, Flexbox, variáveis nativas e micro-interações.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="frontend">
+                    <div class="tech-top">
+                        <i class="ph ph-brackets-curly c-js"></i>
+                        <span class="tech-badge">Web</span>
+                    </div>
+                    <h4>JavaScript ES6+</h4>
+                    <p>Manipulação de DOM, consumo de APIs assíncronas e interatividade dinâmica.</p>
+                </div>
+
+                <div class="spotlight-card tech-card reveal" data-category="tools">
+                    <div class="tech-top">
+                        <i class="ph ph-git-branch c-git"></i>
+                        <span class="tech-badge">Workflow</span>
+                    </div>
+                    <h4>Git & GitHub</h4>
+                    <p>Versionamento de código, fluxo de branches, CI/CD básico e hospedagem via Pages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SEÇÃO PROJETOS
+         ============================================= -->
+    <section id="projetos" class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">// 03. Portfólio</span>
+                    <h2 class="section-title">Projetos em Destaque</h2>
+                    <p class="section-subtitle">Aplicações práticas unindo código limpo, dados e experiência do usuário.</p>
+                </div>
+                <a href="https://github.com/juniorf88?tab=repositories" target="_blank" rel="noopener" class="link-accent hidden-md">
+                    Ver todos os repositórios <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Projeto 1 -->
+                <article class="spotlight-card project-card reveal">
+                    <div class="project-thumb">
+                        <span class="project-status">Em desenvolvimento</span>
+                        <i class="ph ph-barbell"></i>
+                    </div>
+                    <div class="project-info">
+                        <div class="tags">
+                            <span>Swift</span><span>SwiftUI</span><span>HealthKit</span>
+                        </div>
+                        <h3>GymFast — Dashboard Fitness</h3>
+                        <p>Aplicativo nativo para iOS focado no acompanhamento de treinos, métricas corporais e integração com dados do Apple HealthKit.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/juniorf88" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 2 -->
+                <article class="spotlight-card project-card reveal">
+                    <div class="project-thumb">
+                        <span class="project-status">Em desenvolvimento</span>
+                        <i class="ph ph-wallet"></i>
+                    </div>
+                    <div class="project-info">
+                        <div class="tags">
+                            <span>Swift</span><span>SQL</span><span>Finanças</span>
+                        </div>
+                        <h3>Juju Din — Gestão Financeira</h3>
+                        <p>Rastreador de finanças pessoais multi-dispositivo projetado para controle de receitas, despesas e visualização clara de metas.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/juniorf88" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i> GitHub</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 3 -->
+                <article class="spotlight-card project-card reveal">
+                    <div class="project-thumb">
+                        <span class="project-status">Concluído</span>
+                        <i class="ph ph-robot"></i>
+                    </div>
+                    <div class="project-info">
+                        <div class="tags">
+                            <span>IA Generativa</span><span>Engenharia de Prompts</span><span>DIO</span>
+                        </div>
+                        <h3>Desafio Criativo: IA & Foco</h3>
+                        <p>Resolução prática do desafio "Simplificando Tarefas e Ganhando Foco com IA", aplicando fluxos estruturados de prompts para produtividade.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/juniorf88" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i> Código</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 4 -->
+                <article class="spotlight-card project-card reveal">
+                    <div class="project-thumb">
+                        <span class="project-status">Live • v2.0</span>
+                        <i class="ph ph-browser"></i>
+                    </div>
+                    <div class="project-info">
+                        <div class="tags">
+                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GitHub Pages</span>
+                        </div>
+                        <h3>Portfólio Pessoal (juniorferreira.dev.br)</h3>
+                        <p>Arquitetura front-end responsiva com suporte a temas dinâmicos, efeitos spotlight, domínio próprio com HTTPS e deploy contínuo.</p>
+                        <div class="project-links">
+                            <a href="https://github.com/juniorf88/juniorf88.github.io" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i> Código</a>
+                            <a href="https://juniorferreira.dev.br" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right"></i> Acessar Site</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         SEÇÃO CONTATO
+         ============================================= -->
+    <section id="contato" class="section-main">
+        <div class="container">
+            <div class="spotlight-card contact-box reveal">
+                <span class="section-eyebrow">// 04. Contato</span>
+                <h2>Vamos construir algo juntos?</h2>
+                <p>Estou aberto a oportunidades como Desenvolvedor Júnior, projetos freelance e trocas sobre backend, dados e tecnologia.</p>
+                
+                <div class="contact-buttons">
+                    <a href="mailto:junior.ferreira88@icloud.com" class="btn btn-primary">
+                        <i class="ph ph-envelope-simple"></i> Enviar E-mail
+                    </a>
+                    <button type="button" class="btn btn-glass" id="copyEmailBtn">
+                        <i class="ph ph-copy"></i> Copiar E-mail
+                    </button>
+                </div>
+
+                <!-- Redes Sociais -->
+                <div class="social-links">
+                    <a href="https://github.com/juniorf88" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+                    <a href="https://www.linkedin.com/in/juniorf" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                    <a href="https://www.instagram.com/juniorferreira.88/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================================
+         RODAPÉ
+         ============================================= -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> Junior Ferreira • Desenvolvido em Curitiba, PR.</p>
+        </div>
+    </footer>
+
+    <!-- Notificação flutuante (Toast) exibida ao copiar o e-mail -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="ph ph-check-circle accent" style="font-size: 1.25rem;"></i>
+        <span>E-mail copiado para a área de transferência!</span>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span>Rolar</span><i class="fa-solid fa-chevron-down"></i></div>
-  </section>
 
-  <section id="sobre" data-hue="165">
-    <h2 class="section-title reveal">Sobre mim</h2>
-    <p class="lead reveal">Sou apaixonado por tecnologia e programação. Este portefólio está alocado no GitHub Pages, é onde compartilho a minha evolução e os meus projetos no mundo do desenvolvimento frontend e backend.</p>
-    <ul class="facts reveal">
-      <li><i class="fa-solid fa-location-dot"></i>Curitiba, PR</li>
-      <li><i class="fa-solid fa-code"></i>Desenvolvimento frontend e backend</li>
-      <li><i class="fa-solid fa-seedling"></i>Em aprendizagem constante</li>
-    </ul>
-  </section>
+    <!-- Botão flutuante para voltar ao topo -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <i class="ph ph-arrow-up"></i>
+    </button>
 
-  <section id="jornada" data-hue="265">
-    <h2 class="section-title reveal">Minha jornada de estudo</h2>
-    <p class="lead reveal">Estou num processo de aprendizagem contínua, com foco no desenvolvimento backend.</p>
-    <ol class="timeline" id="timeline">
-      <span class="fill" aria-hidden="true"></span>
-      <li class="reveal"><span class="tag">Base</span><h3>HTML</h3><p>Estrutura semântica e acessível para páginas web.</p></li>
-      <li class="reveal"><span class="tag">Visual</span><h3>CSS</h3><p>Layouts responsivos, tipografia e animações.</p></li>
-      <li class="reveal"><span class="tag">Colaboração</span><h3>Git e GitHub</h3><p>Gestão de repositórios e publicação de sites no GitHub Pages.</p></li>
-      <li class="reveal"><span class="tag">A seguir</span><h3>JavaScript</h3><p>Interatividade e lógica de programação no navegador.</p></li>
-    </ol>
-  </section>
-
-  <section id="projetos" data-hue="25">
-    <h2 class="section-title reveal">Meus projetos</h2>
-    <div class="projects">
-      <a class="card reveal" href="https://github.com/juniorf88/desafio-prompt-ia" target="_blank" rel="noopener">
-        <h3>desafio-prompt-ia <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
-        <p>Resolução do Desafio Criativo «Simplificando Tarefas e Ganhando Foco com IA», da DIO.</p>
-        <div class="chips"><span>IA</span><span>Prompts</span><span>DIO</span></div>
-      </a>
-      <a class="card reveal" style="--d:.12s" href="https://juniorf88.github.io" target="_blank" rel="noopener">
-        <h3>juniorf88.github.io <i class="fa-solid fa-arrow-up-right-from-square"></i></h3>
-        <p>A criação e configuração do meu próprio site no GitHub Pages: Onde compartilho meu trabalho e conhecimentos.</p>
-        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section id="contato" data-hue="340">
-    <h2 class="section-title reveal">Fale comigo</h2>
-    <p class="lead reveal">Quer conversar sobre um projeto ou uma oportunidade? Escreva-me.</p>
-    <div class="contact-list reveal">
-      <a class="contact-row" href="mailto:junior.ferreira88@icloud.com"><i class="fa-solid fa-envelope"></i>junior.ferreira88@icloud.com</a>
-      <span class="contact-row"><i class="fa-solid fa-location-dot"></i>Curitiba, PR</span>
-    </div>
-    <div class="social reveal" aria-label="Redes sociais">
-      <a class="github" href="https://github.com/juniorf88" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a class="linkedin" href="https://www.linkedin.com/in/juniorf" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a class="instagram" href="https://www.instagram.com/juniorferreira.88/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-    </div>
-    <a class="btn primary reveal" href="meu-curriculo.pdf" download><i class="fa-solid fa-file-arrow-down"></i>Baixar meu CV</a>
-  </section>
-</main>
-
-<footer><p>&copy; 2026 Junior Ferreira. Todos os direitos reservados.</p></footer>
-<button class="top" id="toTop" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
-
-<script src="script.js"></script>
+    <!-- Script de interatividade -->
+    <script src="script.js"></script>
 </body>
 </html>
