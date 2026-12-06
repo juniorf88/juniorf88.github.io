@@ -1,77 +1,142 @@
-(() => {
-  const root = document.documentElement;
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/**
+ * Portfólio Pessoal — Junior Ferreira (juniorferreira.dev.br)
+ * Script responsável pelas interações de tema, navegação, filtros e animações.
+ */
 
-  /* Tema claro/escuro, com memória segura */
-  const themeBtn = $('#theme');
-  const setTheme = t => {
-    root.dataset.theme = t;
-    themeBtn.innerHTML = `<i class="fa-solid fa-${t === 'dark' ? 'sun' : 'moon'}"></i>`;
-    $('meta[name=theme-color]').content = t === 'dark' ? '#0f1a23' : '#f1f5f9';
-  };
-  let saved = null;
-  try { saved = localStorage.getItem('tema'); } catch (e) {}
-  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  themeBtn.addEventListener('click', () => {
-    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(t);
-    try { localStorage.setItem('tema', t); } catch (e) {}
-  });
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Atualiza automaticamente o ano atual no rodapé
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
 
-  /* Revelar elementos ao entrar no ecrã */
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
+    // 2. Alternância de Tema (Dark / Light) com persistência no localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
 
-  /* Secção ativa: muda o matiz do fundo e o item do menu */
-  const sections = $$('main section[id]');
-  const links = $$('nav a');
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    root.style.setProperty('--hue', e.target.dataset.hue);
-    links.forEach(a => a.classList.toggle('active', a.dataset.link === e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => spy.observe(s));
+    themeToggle.addEventListener('click', () => {
+        const nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', nextTheme);
+        localStorage.setItem('theme', nextTheme);
+    });
 
-  /* Scroll: progresso, cabeçalho, botão de topo e linha do tempo */
-  const bar = $('#progress'), header = $('#top-bar'), toTop = $('#toTop');
-  const tl = $('#timeline'), steps = $$('li', tl);
-  let lastY = 0, ticking = false;
-  const onScroll = () => {
-    const y = scrollY, max = root.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    header.classList.toggle('scrolled', y > 10);
-    header.classList.toggle('hide', y > lastY && y > 400);
-    toTop.classList.toggle('show', y > 700);
-    document.body.classList.toggle('moved', y > 40);
-    lastY = y;
+    // 3. Controle do Menu Mobile (Abrir/Fechar e fechar ao clicar em um link)
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
 
-    const r = tl.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height));
-    tl.style.setProperty('--p', (p * 100).toFixed(1) + '%');
-    steps.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < innerHeight * .6));
-    ticking = false;
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
-  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
 
-  /* Texto que se escreve sozinho */
-  const out = $('#typed');
-  const words = ['sites responsivos', 'interfaces elegantes', 'projetos no GitHub', 'a minha evolução'];
-  if (reduced) { out.textContent = words[0]; return; }
-  let w = 0, c = 0, del = false;
-  const tick = () => {
-    const word = words[w];
-    out.textContent = word.slice(0, c += del ? -1 : 1);
-    let wait = del ? 35 : 80;
-    if (!del && c === word.length) { del = true; wait = 1600; }
-    else if (del && c === 0) { del = false; w = (w + 1) % words.length; wait = 400; }
-    setTimeout(tick, wait);
-  };
-  tick();
-})();
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // 4. Sombra na Navbar, ScrollSpy e Botão Voltar ao Topo
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+    const backToTopBtn = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', () => {
+        // Adiciona borda e sombra na navbar após rolar 20px
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+
+        // Exibe o botão "Voltar ao topo" após rolar 400px
+        if (backToTopBtn) {
+            backToTopBtn.classList.toggle('show', window.scrollY > 400);
+        }
+
+        // Identifica qual seção está em foco no viewport (ScrollSpy)
+        let currentSection = '';
+        sections.forEach(sec => {
+            if (window.scrollY >= sec.offsetTop - 160) {
+                currentSection = sec.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === `#${currentSection}`);
+        });
+    }, { passive: true });
+
+    // Ação de clique para rolar suavemente até o topo
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // 5. Efeito Spotlight: atualiza coordenadas do cursor sobre os cards
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', event => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
+        });
+    });
+
+    // 6. Alternância de abas na janela de código do Hero (TypeScript / Swift)
+    document.querySelectorAll('.code-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
+            
+            tab.classList.add('active');
+            document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+        });
+    });
+
+    // 7. Filtro de categorias na seção Tech Stack
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const techCards = document.querySelectorAll('.tech-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const category = btn.dataset.filter;
+            techCards.forEach(card => {
+                const isMatch = category === 'all' || card.dataset.category === category;
+                card.classList.toggle('hidden-item', !isMatch);
+            });
+        });
+    });
+
+    // 8. Botão para copiar e-mail com notificação visual (Toast)
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+
+    copyEmailBtn.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText('junior.ferreira88@icloud.com');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3200);
+        } catch {
+            window.location.href = 'mailto:junior.ferreira88@icloud.com';
+        }
+    });
+
+    // 9. Animação de entrada suave ao rolar a página (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }, index * 60);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+        observer.observe(el);
+    });
+});
